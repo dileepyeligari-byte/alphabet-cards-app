@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alphabet Cards – Learn A to Z</title>
+    <meta name="description" content="Interactive Alphabet Learning Cards for Children — tap, swipe, and listen to learn A to Z.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/icons/icon-512x512.png">
+    <link rel="icon" type="image/png" href="assets/icons/icon-512x512.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <main class="main-container">
+            <button class="side-btn left" id="prevBtn" aria-label="Previous Letter" title="Previous (← Arrow)">&#8592;</button>
+            
+            <div id="carousel" class="carousel" role="region" aria-label="Alphabet card carousel">
+                <!-- Cards injected by app.js -->
+            </div>
+
+            <button class="side-btn right" id="nextBtn" aria-label="Next Letter" title="Next (→ Arrow)">&#8594;</button>
+            <button id="speakBtn" style="display: none;"></button>
+        </main>
+
+        <footer>
+            <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="26">
+                <div id="progress" class="progress"></div>
+            </div>
+            <div class="footer-row">
+                <span class="key-hint"><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+                <span id="currentLabel" class="current-label">1 / 26</span>
+                <span id="letterHint" class="letter-hint">A</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Swipe hint toast -->
+    <div class="swipe-hint" id="swipeHint">👆 Swipe left or right to navigate</div>
+
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(() => console.log('SW registered'))
+                    .catch(err => console.warn('SW failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
